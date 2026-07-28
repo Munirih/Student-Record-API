@@ -32,12 +32,47 @@ app.get('/', (req, res) => {
 });
 
 // Get all students records
+app.get('/students', (req, res) => {
+  res.json(students);
+});
 
+// Add a new student record - Munirih
+app.post('/students/add_student', (req, res) => {
+  const { firstname, lastname, email, major, enrollmentyear, gpa } = req.body;
+  if (!firstname || !lastname || !email || !major || !enrollmentyear || !gpa);
+    return res.status(400).json({ error: 'firstname, lastname, email, major, enrollmentyear and gpa are required' });
 
-// Add a new student record
+  const newStudent = { id: students.length + 1, firstname, lastname, email, major, enrollmentyear, gpa };
+  students.push(newStudent);
+  res.send(201).json(newStudent);
 
+});
 
 // Update an existing student record - using PATCH method
+app.patch('/students/:id', (req, res) => {
+    const id = parseInt(req.params.id);
+
+    const student = students.find(s => s.id === id);
+
+    if (!student) {
+        return res.status(404).json({ message: 'Student not found' });
+    }
+
+    const {  firstname, lastname, email, major, enrollmentyear, gpa } = req.body;
+
+    if (firstname) student.firstname = firstname;
+    if (lastname) student.lastname = lastname;
+    if (email) student.email = email;
+    if (major) student.major = major;
+    if (enrollmentyear) student.enrollmentyear = enrollmentyear;
+    if (gpa) student.gpa = gpa;
+    
+
+    res.json({
+        message: 'Student updated successfully',
+        student
+    });
+});
 
 
 // Delete a student record
