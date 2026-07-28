@@ -31,24 +31,25 @@ app.get('/', (req, res) => {
   res.send('Student Record API');
 });
 
-// Get all students records
+// Get all students records - Mercy
 app.get('/students', (req, res) => {
   res.json(students);
 });
 
+
 // Add a new student record - Munirih
-app.post('/students/add_student', (req, res) => {
-  const { firstname, lastname, email, major, enrollmentyear, gpa } = req.body;
-  if (!firstname || !lastname || !email || !major || !enrollmentyear || !gpa);
-    return res.status(400).json({ error: 'firstname, lastname, email, major, enrollmentyear and gpa are required' });
-
-  const newStudent = { id: students.length + 1, firstname, lastname, email, major, enrollmentyear, gpa };
-  students.push(newStudent);
-  res.send(201).json(newStudent);
-
+app.post('students/add_student', (req, res) => {
+    const { firstname, lastname, email, major, enrollmentyear, gpa } = req.body;
+    if (!firstname || !lastname || !email || !major || !enrollmentyear || !gpa) {
+      return res.status(400).json({ error: 'first name, last name, email, major, enrollment year, and gpa are required' });
+    }
+    const newStudent = { id: students.length + 1, firstname, lastname, email, major, enrollmentyear, gpa };
+    students.push(newStudent);
+    res.status(201).json(newStudent);
 });
 
-// Update an existing student record - using PATCH method
+
+// Update an existing student record - using PATCH method - Mercy
 app.patch('/students/:id', (req, res) => {
     const id = parseInt(req.params.id);
 
@@ -75,10 +76,31 @@ app.patch('/students/:id', (req, res) => {
 });
 
 
-// Delete a student record
+// Delete a student record - Chikamso
+app.delete('/students/:id', (req, res) => {
+    const id = parseInt(req.params.id);
+
+    const studentIndex = students.findIndex(student => student.id === id);
+
+    if (studentIndex === -1) {
+        return res.status(404).json({ error: "Student record does not exist"});
+    }
+    students.splice(studentIndex, 1);
+    res.status(200).json({ message: "Deleted successfully" });
+});
 
 
-// Add middleware to handle server errors
+// Add middleware to handle server errors - Chikamso
+app.use((err, req, res, next) => {
+    console.error(err.stack);
+    res.status(500).json({ error: "Server error"});
+});
+
+
+// 404 handler for undefined routes - Munirih
+app.use((req, res) => {
+  res.status(404).send("Page not found :(");
+});
 
 
 // Start the server
