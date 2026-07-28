@@ -38,15 +38,16 @@ app.get('/students', (req, res) => {
 
 
 // Add a new student record - Munirih
-app.post('students/add_student', (req, res) => {
+app.post('/students/add_student', (req, res) => {
     const { firstname, lastname, email, major, enrollmentyear, gpa } = req.body;
     if (!firstname || !lastname || !email || !major || !enrollmentyear || !gpa) {
-      return res.status(400).json({ error: 'first name, last name, email, major, enrollment year, and gpa are required' });
+        return res.status(400).json({ error: 'first name, last name, email, major, enrollment year, and gpa are required' });
     }
     const newStudent = { id: students.length + 1, firstname, lastname, email, major, enrollmentyear, gpa };
     students.push(newStudent);
     res.status(201).json(newStudent);
 });
+
 
 
 // Update an existing student record - using PATCH method - Mercy
@@ -95,7 +96,6 @@ app.use((err, req, res, next) => {
     console.error(err.stack);
     res.status(500).json({ error: "Server error"});
 });
-
 
 // 404 handler for undefined routes - Munirih
 app.use((req, res) => {
