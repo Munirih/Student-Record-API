@@ -45,7 +45,7 @@ app.post('/students/add_student', (req, res) => {
     }
     const newStudent = { id: students.length + 1, firstname, lastname, email, major, enrollmentyear, gpa };
     students.push(newStudent);
-    res.status(201).json(newStudent);
+    res.status(201).json({ message: 'Student created successfully', newStudent });
 });
 
 
@@ -76,6 +76,15 @@ app.patch('/students/:id', (req, res) => {
     });
 });
 
+// Get a student by ID - Munirih
+app.get('/students/:id', (req, res) => {
+    const id = req.params.id;
+    const student = students.find(s => s.id === parseInt(id));
+    if (!student) {
+        return res.status(404).json({ error: 'Student not found' });
+    }
+    res.json(student);
+});
 
 // Delete a student record - Chikamso
 app.delete('/students/:id', (req, res) => {
